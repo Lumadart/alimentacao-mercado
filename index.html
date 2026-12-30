@@ -254,7 +254,7 @@
   .tag.rosa { background: rgba(185,80,63,.16); color: var(--rosa); }
   .tag.extra { margin-left: 8px; vertical-align: 2px; background: rgba(141,106,18,.16); color: var(--amarelo); }
 
-  .tile { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; background: rgb(var(--destaque-rgb) / .16); color: var(--destaque-texto); overflow: hidden; background-size: cover; background-position: center; }
+  .tile { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; background-color: var(--teal-200); color: var(--destaque-texto); overflow: hidden; background-size: cover; background-position: center; }
   .tile.rosa { background: rgba(185,80,63,.16); color: var(--rosa); }
   .tile.azul { background: rgba(67,114,155,.16); color: var(--azul); }
   .tile.verde { background: rgba(128,170,163,.16); color: var(--verde); }
@@ -268,7 +268,7 @@
   .bloco + .bloco { border-top: 1px solid rgb(var(--ov) / .07); }
   .linha { display: flex; align-items: center; gap: 12px; padding: 11px 14px; min-height: 54px; width: 100%; text-align: left; border: 0; background: none; color: var(--txt); transition: background .15s; }
   .linha.clic { cursor: pointer; }
-  .linha.clic:hover { background: rgb(var(--ov) / .05); }
+  .linha.clic:hover { background: var(--teal-100); }
   .linha .corpo { flex: 1; min-width: 0; }
   .linha .nome { word-break: break-word; font-weight: 700; }
   .linha .sub { font-size: 13px; color: var(--mut); }
@@ -349,12 +349,12 @@
   .hero-nome { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
   .hero-nome h2 { margin: 0; font-family: var(--titulo); font-size: 30px; font-weight: 700; line-height: 1.1; }
   .quando { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.2); border-radius: 99px; padding: 5px 14px; font-weight: 800; font-size: 14px; }
-  .hero .alims { margin-top: 16px; background: rgba(255,255,255,.16); border-radius: 20px; padding: 4px 14px; }
-  .hero .alim { border-top-color: rgba(255,255,255,.22); }
-  .hero .alim .q, .hero .vazio-ref { color: rgba(255,255,255,.85); }
-  .hero .alim .ver { background: #fff; color: var(--teal-600); }
-  .hero .alim-ic { color: #fff; }
-  .hero .alim-ic.ponto::before { background: #fff; }
+  .hero .alims { margin-top: 16px; background: var(--teal-100); color: var(--teal-900); border-radius: 20px; padding: 4px 14px; }
+  .hero .alim { border-top-color: rgba(29,51,48,.12); }
+  .hero .alim .q, .hero .vazio-ref { color: rgba(29,51,48,.7); }
+  .hero .alim .ver { background: var(--teal-450); color: #fff; }
+  .hero .alim-ic { color: var(--teal-600); }
+  .hero .alim-ic.ponto::before { background: var(--teal-600); }
 
   /* ---------- cardápio ---------- */
   .dias-sel { display: flex; gap: 6px; justify-content: space-between; margin-bottom: 16px; }
@@ -484,7 +484,7 @@
   #modal.fechando .folha { transform: translateY(28px); transition: transform .2s ease; }
   .linha, .bloco, .rcard, .ref, .card, .resumo, .acc, .perfil { transition: background .18s, transform .2s, box-shadow .2s, opacity .2s, border-color .2s; }
   .ref:hover, .card:hover, .perfil:hover { transform: translateY(-2px); }
-  .painel .bloco:active .linha.clic { background: rgb(var(--ov) / .09); }
+  .painel .bloco:active .linha.clic { background: var(--teal-200); }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
