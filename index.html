@@ -301,7 +301,7 @@
   .linha.clic:hover .chk:not(.on) { border-color: var(--destaque-texto); }
   .chk.azul-hover:hover { border-color: var(--azul); }
 
-  .thumb { width: 44px; height: 44px; border-radius: 13px; flex: none; display: grid; place-items: center; background: var(--teal-200) center / cover no-repeat; color: var(--destaque-texto); }
+  .thumb { width: 44px; height: 44px; border-radius: 13px; flex: none; display: grid; place-items: center; background: var(--teal-200) center / cover no-repeat; background-blend-mode: multiply; color: var(--destaque-texto); }
   .prev-chip { display: inline-flex; align-items: center; gap: 5px; flex: none; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 4px 10px; background: rgba(141,106,18,.18); color: var(--amarelo); border: 1.5px solid rgba(141,106,18,.45); white-space: nowrap; animation: brilha 2.4s ease-in-out infinite; }
   .prev-chip.atrasado { background: rgba(141,106,18,.2); color: var(--laranja); border-color: rgba(141,106,18,.55); }
   @keyframes brilha { 0%, 100% { box-shadow: 0 0 0 0 rgba(141,106,18,0); } 50% { box-shadow: 0 0 0 4px rgba(141,106,18,.12); } }
@@ -319,7 +319,7 @@
   .marcas { display: flex; flex-wrap: wrap; gap: 8px; }
   .marca { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 99px; font-weight: 700; font-size: 14px; border: 1.5px solid; background: rgb(var(--ov) / .04); }
   .marca.sem-foto { padding-left: 12px; }
-  .marca .mini { width: 32px; height: 32px; border-radius: 50%; background: var(--teal-200) center / cover no-repeat; flex: none; }
+  .marca .mini { width: 32px; height: 32px; border-radius: 50%; background: var(--teal-200) center / cover no-repeat; background-blend-mode: multiply; flex: none; }
   .marca.verde { border-color: rgba(63,199,149,.55); } .marca.amarelo { border-color: rgba(141,106,18,.55); }
   .marca.vermelho { border-color: rgba(185,80,63,.55); text-decoration: line-through; text-decoration-color: rgba(185,80,63,.7); }
   .marca.vermelho .mini { filter: grayscale(.6); opacity: .7; }
@@ -1165,6 +1165,8 @@ function comprimirImagem(file, opc) {
       const img = new Image();
       img.onerror = () => reject(new Error('Esse arquivo não parece ser uma imagem.'));
       img.onload = () => {
+        // PNG/WebP/GIF viram WebP (leve, mantém o fundo transparente; PNG se o aparelho não gera WebP); só fotos (JPEG etc.) viram JPEG
+        const png = /^image\/(png|webp|gif)$/.test(file.type);
         let max = opc.max || 480, q = 0.72;
         for (let t = 0; t < 14; t++) {
           const c = document.createElement('canvas');
@@ -1173,18 +1175,18 @@ function comprimirImagem(file, opc) {
             const lado = Math.min(img.width, img.height);
             const tam = Math.min(max, lado);
             c.width = c.height = Math.max(1, Math.round(tam));
-            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+            if (!png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
             ctx.drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, c.width, c.height);
           } else {
             const esc = Math.min(1, max / Math.max(img.width, img.height));
             c.width = Math.max(1, Math.round(img.width * esc));
             c.height = Math.max(1, Math.round(img.height * esc));
-            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+            if (!png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); }
             ctx.drawImage(img, 0, 0, c.width, c.height);
           }
-          const url = c.toDataURL('image/jpeg', q);
+          const url = png ? c.toDataURL('image/webp', 0.88) : c.toDataURL('image/jpeg', q);
           if (url.length <= 900000) return resolve(url);
-          if (q > 0.45) q -= 0.1; else max = Math.round(max * 0.8);
+          if (!png && q > 0.45) q -= 0.1; else max = Math.round(max * 0.8);
         }
         reject(new Error('A imagem ficou grande demais.'));
       };
